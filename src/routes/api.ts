@@ -12,6 +12,7 @@ import routerProduct from "../features/product/product.route";
 // import { ReviewController } from "../features/review/review.controller";
 // import { BlogController } from "../features/blog/blog.controller";
 import { StatsController } from "../controllers/statsController";
+import { OrderController } from "../features/orders/order.controller";
 import { adminMiddleware } from "../middleware/adminMiddleware";
 // import { upload } from "../middleware/uploadMiddleware";
 // import { UploadImageController } from "../features/uploads/upload.controller";
@@ -19,6 +20,7 @@ import routerUpload from "../features/uploads/upload.route";
 import routerContact from "../features/contact/contact.route";
 import routerAddress from "../features/address/address.route";
 import routerReview from "../features/review/review.route";
+import routerOrder from "../features/orders/order.route";
 
 export const apiRouter = express.Router();
 apiRouter.use(authMiddleware);
@@ -79,6 +81,13 @@ apiRouter.use("/api", routerBlog);
 
 // Admin Stats API
 apiRouter.get("/api/admin/stats", adminMiddleware, StatsController.get);
+
+// Customer Orders API
+// apiRouter.post("/api/orders", OrderController.create);
+// apiRouter.get("/api/orders", OrderController.listMyOrders);
+// apiRouter.get("/api/orders/:id", OrderController.getMyOrder);
+// apiRouter.patch("/api/orders/:id/cancel", OrderController.cancelMyOrder);
+apiRouter.use("/api", routerOrder);
 
 // Admin User API
 // apiRouter.get("/api/admin/users", adminMiddleware, UserController.adminList);

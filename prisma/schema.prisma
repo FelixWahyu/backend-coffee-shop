@@ -22,7 +22,7 @@ model User {
 
   contacts Contact[]
   reviews Review[]
-  // orders Order[]
+  orders Order[]
 
   @@map("users")
 }
@@ -85,12 +85,22 @@ model Product {
 
 model Order {
   id Int @id @default(autoincrement())
+  username String @db.VarChar(100)
+  customer_name String @db.VarChar(100)
+  phone String @db.VarChar(50)
+  shipping_address String @db.VarChar(500)
+  delivery_method String @default("DELIVERY") @db.VarChar(50)
+  payment_method String @default("COD") @db.VarChar(50)
+  payment_channel String? @db.VarChar(50)
+  notes String? @db.VarChar(500)
   total Int @db.Int
   status OrderStatus @default(PENDING)
   createdAt DateTime @default(now())
 
+  user User @relation(fields: [username], references: [username], onDelete: Cascade)
   order_items OrderItem[]
 
+  @@index([username])
   @@map("orders")
 }
 

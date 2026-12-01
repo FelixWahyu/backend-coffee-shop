@@ -25,6 +25,7 @@ const upload_route_1 = __importDefault(require("../features/uploads/upload.route
 const contact_route_1 = __importDefault(require("../features/contact/contact.route"));
 const address_route_1 = __importDefault(require("../features/address/address.route"));
 const review_route_1 = __importDefault(require("../features/review/review.route"));
+const order_route_1 = __importDefault(require("../features/orders/order.route"));
 exports.apiRouter = express_1.default.Router();
 exports.apiRouter.use(authMiddleware_1.authMiddleware);
 // User API
@@ -76,6 +77,12 @@ exports.apiRouter.use("/api", review_route_1.default);
 exports.apiRouter.use("/api", blog_route_1.default);
 // Admin Stats API
 exports.apiRouter.get("/api/admin/stats", adminMiddleware_1.adminMiddleware, statsController_1.StatsController.get);
+// Customer Orders API
+// apiRouter.post("/api/orders", OrderController.create);
+// apiRouter.get("/api/orders", OrderController.listMyOrders);
+// apiRouter.get("/api/orders/:id", OrderController.getMyOrder);
+// apiRouter.patch("/api/orders/:id/cancel", OrderController.cancelMyOrder);
+exports.apiRouter.use("/api", order_route_1.default);
 // Admin User API
 // apiRouter.get("/api/admin/users", adminMiddleware, UserController.adminList);
 // apiRouter.get("/api/admin/users/:username", adminMiddleware, UserController.adminGet);
